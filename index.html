@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔🔥 CARDÁPIO SECRETO 🔥🍔 - Bodytech</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #ffcc00;
+        }
+        h1 {
+            color: #ffcc00;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #ff6600;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        #frase-container {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin: 40px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-left: 5px solid #ffcc00;
+            background: #333;
+            border-radius: 10px;
+        }
+        button {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+        button:hover {
+            background-color: #ff8533;
+            transform: scale(1.05);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon">💪</div>
+        <h1>🍔🔥 CARDÁPIO SECRETO 🔥🍔</h1>
+        <h2>Equipe Bodytech - Musculação</h2>
+        
+        <div id="frase-container">
+            Clique no botão abaixo para revelar uma mensagem da equipe!
+        </div>
+
+        <button onclick="gerarFrase()">Gerar nova frase</button>
+
+        <div class="footer">
+            Churrasco dos Brutos • Bodytech 2026
+        </div>
+    </div>
+
+    <script>
+        const frases = [
+            "A união da nossa equipe é o que nos faz carregar qualquer peso! 🏋️‍♂️",
+            "Amizade forjada no ferro dura para sempre. 💪",
+            "Trabalhar na Bodytech é bom, mas o churrasco com vocês é melhor ainda! 🍔",
+            "O segredo do shape não tá no treino, tá na parceria da nossa equipe! 🔥",
+            "Um por todos, todos por um, e ninguém pula o treino de perna! 🍗",
+            "Nossa união é o combustível para alcançarmos qualquer meta. 🚀",
+            "Mais que colegas de trabalho, somos uma família que treina junto! ❤️",
+            "O supino pode ser pesado, mas nossa amizade é leve! ✨",
+            "Na musculação ou no churrasco, aqui ninguém desiste! 🥩",
+            "A força da equipe Bodytech está na nossa união diária. 🤝",
+            "Bora comer que o anabolismo natural vem do hambúrguer! 🍔💪",
+            "O treino nos une, a amizade nos fortalece e o churrasco nos completa! 🔥"
+        ];
+
+        function gerarFrase() {
+            const index = Math.floor(Math.random() * frases.length);
+            const container = document.getElementById('frase-container');
+            
+            // Pequena animação de fade
+            container.style.opacity = 0;
+            setTimeout(() => {
+                container.innerText = frases[index];
+                container.style.opacity = 1;
+            }, 200);
+        }
+
+        // Estilo de transição para o container de frase
+        document.getElementById('frase-container').style.transition = 'opacity 0.3s';
+    </script>
+
+</body>
+</html>
